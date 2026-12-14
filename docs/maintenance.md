@@ -38,6 +38,8 @@ gh api user --jq .login
 git remote -v
 ```
 
+如果终端停在 `Authenticate Git with your GitHub credentials? (Y/n)`，需要先在能交互的终端按回车，浏览器授权才会开始。若侧栏无法输入，在自己电脑的系统终端运行上面的登录命令，在 [GitHub 设备验证页](https://github.com/login/device) 输入本机刚显示的一次性验证码。不要将验证码或令牌发给任何人。如果已经操作过，先看 `gh api user --jq .login` 是否已成功，不要同时授权两次。
+
 确认远端为 `Saito-Karuha/saito-karuha.github.io`。若要编辑 `.github/workflows/` 且 GitHub 拒绝该权限，另执行 `gh auth refresh -h github.com -s workflow`。在新设备首次提交前，用 `git config --get user.name` 和 `git config --get user.email` 确认署名。需要隐藏常用邮箱时，从 GitHub 的 Settings → Emails 复制自己的 no-reply 地址，在此仓库用 `git config --local user.email "你的 no-reply 地址"` 设置，别把密码或令牌写进文件。
 
 <a id="research"></a>
