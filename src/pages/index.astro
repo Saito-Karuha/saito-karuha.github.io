@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import GardenNav from '../components/GardenNav.astro';
+import Entries from '../components/Entries.astro';
+import { posts } from '../data/writing';
+---
+<Layout title="Home" description="Tingyu Li (karuha), an AI undergraduate at Shanghai Jiao Tong University. Research on AI agents, writing, and a personal garden.">
+  <div class="panorama">
+    <img src="/art/platform.webp" width="1448" height="430" fetchpriority="high" alt="Autumn leaves drifting over a sunny railway platform" />
+    <img class="leaf" src="/art/ginkgo.png" width="24" height="23" alt="" />
+  </div>
+  <div class="intro">
+    <div class="postcard">
+      <img class="portrait" src="/art/lighthouse.webp" width="538" height="672" alt="A rider by a lighthouse at dusk, from a Laid-Back Camp fan illustration" />
+      <img class="stamp" src="/art/postmark.png" width="165" height="145" alt="" />
+    </div>
+    <h1>karuha</h1>
+    <div class="about">
+      <p>
+        I’m <strong>Tingyu Li</strong>, a fourth-year undergraduate studying AI at
+        <a href="https://en.sjtu.edu.cn/">Shanghai Jiao Tong University</a>.
+        I’m currently spending a gap year as a research intern at Microsoft Research Asia and the University of Virginia.
+      </p>
+      <p>
+        My <a href="/research/">research</a> focuses on AI agents, particularly RSI (recursive self-improvement) and reinforcement learning for agentic post-training.
+      </p>
+    </div>
+    <p class="interests"><strong>Interests:</strong> Travel, camping, photography, fiction, and slice-of-life manga.</p>
+    <nav class="links" aria-label="Profile">
+      <a href="https://github.com/Saito-Karuha">GitHub</a>
+      <a href="/research/">Research</a>
+      <a href="/research/#publications">Publications</a>
+    </nav>
+  </div>
+
+  {posts.length > 0 && (
+    <section>
+      <div class="heading"><h2>Latest posts</h2><a class="more" href="/blog/">All posts</a></div>
+      <Entries entries={posts.slice(0, 3)} />
+    </section>
+  )}
+  <section>
+    <div class="heading"><h2>In the garden</h2><a class="more" href="/garden/">Visit garden</a></div>
+    <GardenNav />
+  </section>
+</Layout>
+
+<style>
+  .panorama {
+    position: relative;
+    margin-inline: calc(-1 * var(--gutter));
+    overflow: clip;
+  }
+  .panorama > img:first-child { width: 100%; height: auto; }
+  .leaf { position: absolute; top: 0; left: 46%; opacity: 0; }
+  .intro { display: flow-root; margin-top: 2.35rem; }
+  .postcard {
+    position: relative;
+    float: right;
+    width: 25%;
+    margin: -4.6rem 2% 2rem 6%;
+    padding: .46rem;
+    background: white;
+    box-shadow: 0 4px 12px #263e561c;
+    border: 1px solid #d9dfe0;
+    transform: rotate(4deg);
+  }
+  .portrait, .stamp { width: 100%; height: auto; }
+  .stamp { position: absolute; bottom: -22%; right: -28%; width: 75%; }
+  .about { max-width: 68%; }
+  .about p { margin: 1em 0 0; }
+  .interests { font-size: 1.04rem; margin: 1.3rem 0; clear: right; }
+  .links { display: flex; gap: 1.75rem; font-size: 1rem; font-weight: 500; }
+  .links a { text-decoration: underline; text-underline-offset: .32em; text-decoration-color: #a3c5da; }
+  .links a:hover { text-decoration-color: currentColor; }
+  .heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
+  .more { font-size: .98rem; white-space: nowrap; }
+  .more::after { content: ' →'; }
+  @media (prefers-reduced-motion: no-preference) {
+    .leaf { animation: breeze 7.2s ease-in-out .6s 1; }
+    .postcard { transition: transform .45s ease; }
+    @media (hover: hover) { .postcard:hover { transform: rotate(0); } }
+  }
+  @keyframes breeze {
+    0% { opacity: 0; transform: translate(0,-100%) rotate(30deg); }
+    19% { opacity: .95; }
+    42% { transform: translate(-4vw,3.5rem) rotate(-65deg); }
+    78% { opacity: .86; }
+    100% { opacity: 0; transform: translate(8vw,8.5rem) rotate(125deg); }
+  }
+  @media (max-width: 46rem) {
+    .panorama > img:first-child { aspect-ratio: 2.55; object-fit: cover; }
+    .intro { margin-top: 1.7rem; }
+    .postcard { margin: -2.9rem 2% 1rem 7%; width: 27%; padding: .3rem; }
+    .about { max-width: none; }
+    .about p { margin-top: .85em; }
+    .interests { font-size: .98rem; }
+    .more { font-size: .88rem; }
+  }
+  @media (max-width: 32rem) {
+    .postcard { width: 26%; margin: -3.7rem 3% 1.15rem 0; }
+    .panorama > img:first-child { aspect-ratio: 2.15; object-position: 33% center; }
+    h1 { margin-bottom: 1.25rem; }
+    .links { gap: 1.35rem; }
+  }
+</style>

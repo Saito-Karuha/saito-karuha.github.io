@@ -1,0 +1,20 @@
+---
+import Layout from './Layout.astro';
+import type { Entry } from '../data/writing';
+interface Props { frontmatter: Entry['frontmatter'] }
+const { title, date, lang } = Astro.props.frontmatter;
+---
+<Layout title={title} description={title} lang={lang}>
+  <article>
+    <time datetime={date}>{date}</time>
+    <h1>{title}</h1>
+    <slot />
+  </article>
+</Layout>
+<style>
+  article { max-width: 70ch; margin: 0 auto; line-height: 1.85; overflow-wrap: anywhere; }
+  time { color: var(--muted); font-size: 1rem; }
+  h1 { margin: .75rem 0 2.3rem; font-size: clamp(2rem, 4vw, 2.7rem); }
+  article :global(img) { max-width: 100%; height: auto; margin-inline: auto; }
+  article :global(pre) { overflow-x: auto; padding: 1rem; font-size: .9em; }
+</style>

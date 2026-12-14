@@ -1,0 +1,25 @@
+---
+import type { Entry } from '../data/writing';
+interface Props { entries: Entry[] }
+const { entries } = Astro.props;
+const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+---
+<ul>
+  {entries.map(({ url, frontmatter: { title, date, lang, category } }) => (
+    <li>
+      <time datetime={date}>{format.format(new Date(date))}</time>
+      <a href={url} lang={lang}>{title}</a>
+      {category && <span>{category}</span>}
+    </li>
+  ))}
+</ul>
+<style>
+  ul { padding: 0; margin: 0; list-style: none; }
+  li { display: grid; grid-template-columns: 7.3rem 1fr auto; align-items: baseline; gap: .3rem 1rem; padding-block: .8rem; border-bottom: 1px solid var(--rule); }
+  time, span { font-size: .96rem; color: var(--muted); }
+  a { color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+  @media (max-width: 36rem) {
+    li { grid-template-columns: 1fr auto; }
+    a { grid-row: 2; grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { internships, publications } from '../data/research';
+---
+<Layout title="Research" description="Tingyu Li’s research, selected publications and internships in AI agents, reinforcement learning and multimodal reasoning.">
+  <header class="bio">
+    <h1>Tingyu Li</h1>
+    <a href="https://en.sjtu.edu.cn/">Shanghai Jiao Tong University</a>
+    <p>
+      I study <abbr title="Recursive self-improvement">RSI</abbr> in multi-agent systems. My current work focuses on post-training small language models
+      with reinforcement learning (RL) for automated scientific discovery.
+      Previously, I worked on improving vision–language reasoning with limited training data.
+    </p>
+  </header>
+
+  <section aria-labelledby="publications">
+    <h2 id="publications">Selected publications</h2>
+    <ul class="papers">
+      {publications.map(({ venue, title, role, arxiv }) => (
+        <li>
+          <span class="venue">{venue}</span>
+          <div>
+            <h3>{title}</h3>
+            <div class="details">{role} <a href={`https://arxiv.org/abs/${arxiv}`}>arXiv:{arxiv}</a></div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="internships">
+    <h2 id="internships">Research internships</h2>
+    <ul class="internships">
+      {internships.map(({ institution, lab, dates, topic, advisor, url }) => (
+        <li>
+          <h3>{institution}<span class="lab">{lab}</span></h3>
+          <span class="dates">{dates}</span>
+          <div class="details">{topic} <span>Advisor: <a href={url}>{advisor}</a></span></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .bio > a { font-size: 1.04rem; }
+  .bio p { max-width: 76ch; margin: 1.8rem 0 0; }
+  ul { padding: 0; list-style: none; margin: 0; }
+  li { padding-block: 1.2rem; display: grid; align-items: baseline; gap: .25rem 1.5rem; }
+  li + li { border-top: 1px solid var(--rule); }
+  li:last-child { padding-bottom: 0; }
+  .papers li { grid-template-columns: 9rem 1fr; }
+  .venue { color: var(--blue); font-weight: 650; font-size: 1.04rem; }
+  h3 { margin: 0; font: 550 1.17rem/1.48 var(--sans); color: var(--ink); }
+  .details, .dates { color: var(--muted); font-size: 1rem; }
+  .papers .details { margin-top: .36rem; }
+  .papers a { margin-left: 1.2rem; }
+  .internships li { grid-template-columns: 1fr auto; }
+  .lab, .details span { display: inline-block; }
+  .lab::before { content: '|'; margin-inline: .64em; color: #90a6b1; font-weight: 400; }
+  .internships .details { grid-column: 1 / -1; }
+  .details span::before { content: '·'; margin-inline: .25em .45em; }
+  @media (max-width: 46rem) {
+    li { padding-block: 1.4rem; }
+    .papers li, .internships li { grid-template-columns: 1fr; }
+    .dates { grid-row: 1; font-size: .92rem; }
+    .lab { white-space: nowrap; font-size: 1rem; }
+    .internships h3 { display: flex; flex-wrap: wrap; align-items: baseline; }
+    .details span { display: block; }
+    .details span::before { content: none; }
+    h3 { font-size: 1.1rem; }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Entries from '../../components/Entries.astro';
+import { garden, sections } from '../../data/writing';
+---
+<Layout title="Garden" description="Notes, bookshelf and photographs by karuha.">
+  <h1>Garden</h1>
+  {sections.map(name => {
+    const slug = name.toLowerCase();
+    const entries = garden.filter(entry => entry.url?.startsWith(`/garden/${slug}/`));
+    return (
+      <section id={slug} tabindex="-1">
+        <h2><img src={`/art/${slug}.png`} width="60" height="57" alt="" />{name}</h2>
+        {entries.length ? <Entries entries={entries} /> : <p>No entries yet.</p>}
+      </section>
+    );
+  })}
+</Layout>
+<style>
+  section { margin-top: 2.8rem; }
+  h2 { display: flex; align-items: center; gap: 1rem; font-size: 1.65rem; }
+  section:target h2 { color: var(--blue); }
+  section:target img { transform: rotate(-7deg); }
+  p { color: var(--muted); font-size: 1rem; margin: 0 0 0 4.75rem; }
+</style>

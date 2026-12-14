@@ -1,0 +1,81 @@
+---
+import '@fontsource-variable/nunito-sans/wght.css';
+import '@fontsource-variable/source-serif-4/wght.css';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: string;
+}
+const { title, description, lang = 'en' } = Astro.props;
+const nav = { Home: '/', Blog: '/blog/', Garden: '/garden/', Research: '/research/' };
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{path === '/' ? '狩ルハ' : `${title} · 狩ルハ`}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/art/ginkgo.png" />
+  </head>
+  <body>
+    <header class:list={['masthead', { inner: path !== '/' }]}>
+      <a class="brand" href="/" lang="ja"><img src="/art/ginkgo.png" width="50" height="48" alt="" />狩ルハ</a>
+      <nav aria-label="Main" lang="en">
+        {Object.entries(nav).map(([label, href]) => (
+          <a href={href} aria-current={path === href ? 'page' : href !== '/' && path.startsWith(href) ? 'location' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <span>© {new Date().getFullYear()} Tingyu Li</span>
+      <button aria-label="Reverse the syllables of karuha" aria-pressed="false" type="button">
+        <span>ka</span> · <span>ru</span> · <span>ha</span>
+      </button>
+    </footer>
+    <script>
+      const button = document.querySelector('footer button');
+      button?.addEventListener('click', () => {
+        button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .masthead, footer { display: flex; justify-content: space-between; align-items: center; }
+  .masthead { padding-block: 1.5rem 1.25rem; margin-inline: -.7rem; gap: .5rem; }
+  .inner { border-bottom: 1px solid var(--rule); margin-bottom: clamp(2.25rem, 6vw, 4rem); }
+  .masthead a { color: var(--ink); }
+  .masthead a:hover { color: var(--blue); text-decoration: none; }
+  .brand { display: inline-flex; align-items: center; gap: .24rem; font: 600 1.76rem/1.25 'Songti SC', 'Yu Mincho', 'Noto Serif CJK JP', serif; white-space: nowrap; }
+  .brand img { width: 1.75em; height: auto; }
+  nav { display: flex; gap: clamp(1rem, 4vw, 2.55rem); font-size: 1.06rem; }
+  nav a { position: relative; padding: .4rem 0; }
+  nav a[aria-current] { font-weight: 550; }
+  nav a[aria-current]::after {
+    content: ''; position: absolute; inset: auto -2% .13rem; height: 5px;
+    background: #ffd27b;
+    clip-path: polygon(0 45%, 40% 5%, 85% 17%, 100% 24%, 98% 65%, 78% 54%, 14% 100%, 1% 86%);
+  }
+  footer { margin-block: 4rem 1.2rem; border-top: 1px solid var(--rule); padding-top: 1.15rem; color: var(--muted); font-size: .88rem; }
+  button { padding: .65rem 0; background: none; color: inherit; border: 0; cursor: pointer; font: italic 1.05rem var(--serif); display: flex; align-items: center; justify-content: space-between; width: 6.3em; }
+  button span { width: 1.35em; }
+  button[aria-pressed=true] span:first-child { transform: translateX(4.95em); }
+  button[aria-pressed=true] span:last-child { transform: translateX(-4.95em); }
+  @media (prefers-reduced-motion: no-preference) {
+    button span { transition: transform .42s ease; }
+    .brand img { transition: transform .4s ease; }
+    .brand:hover img { transform: rotate(-18deg); }
+  }
+  @media (max-width: 36rem) {
+    .masthead { flex-direction: column; gap: .45rem; margin-inline: 0; padding: 1rem 0 .8rem; }
+    .brand { font-size: 1.5rem; }
+    nav { width: 100%; font-size: .98rem; justify-content: space-between; gap: .5rem; }
+    footer { margin-top: 2.8rem; }
+  }
+</style>
