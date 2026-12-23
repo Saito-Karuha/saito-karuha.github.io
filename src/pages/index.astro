@@ -34,7 +34,7 @@ import { posts, recurSearch } from '../data/writing';
   <section aria-labelledby="news">
     <h2 id="news">What’s New</h2>
     <ul class="news">
-      <li><time datetime={recurSearch.frontmatter.date}>Dec 24, 2026</time> Check out our latest work, <a href={recurSearch.url}>RecurSearch</a>, on how AI agents build on past experiments.</li>
+      <li><time datetime={recurSearch.frontmatter.date}>Dec 24, 2026</time> Check our latest work: <a href={recurSearch.url}>{recurSearch.frontmatter.title}</a></li>
       <li><time datetime="2026-12-14">Dec 14, 2026</time> I launched my personal blog.</li>
     </ul>
   </section>
