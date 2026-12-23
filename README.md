@@ -30,10 +30,12 @@ npm run preview
 
 | 想做的事 | 文件 / 入口 |
 | --- | --- |
-| 更新首页介绍、兴趣和个人链接 | [src/pages/index.astro](src/pages/index.astro) |
+| 更新首页介绍、兴趣和 What’s New | [src/pages/index.astro](src/pages/index.astro) |
+| 更新个人账号链接 | [src/components/ProfileLinks.astro](src/components/ProfileLinks.astro) |
 | 更新学术简介 | [src/pages/research.astro](src/pages/research.astro) |
 | 新增论文或实习 | [src/data/research.ts](src/data/research.ts) |
 | 写一篇 Blog | 在 [src/pages/blog/](src/pages/blog/) 下新建 `.md` |
+| 更新独立 HTML 文章（RecurSearch） | [公开页面](public/blog/recursearch/index.html) 和 [列表信息](src/data/writing.ts) |
 | 添加笔记、书或照片 | 在 [src/pages/garden/](src/pages/garden/) 的 `notes/`、`bookshelf/` 或 `gallery/` 下新建 `.md` |
 | 调整排版、导航或页脚 | [site.css](src/styles/site.css) 和 [Layout.astro](src/layouts/Layout.astro) |
 | 更换图片 | [public/art/](public/art/)；只放允许公开的处理版，保留来源和授权记录 |

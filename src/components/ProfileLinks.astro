@@ -1,0 +1,37 @@
+---
+import Xiaohongshu from '../icons/xiaohongshu.svg';
+---
+<nav aria-label="Profiles">
+  <a href="https://github.com/Saito-Karuha" aria-label="GitHub" title="GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.7-.94-2.7-.94-.36-.93-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.72 1.22 1.88.87 2.34.67.07-.51.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49v2.18c0 .21.14.46.55.38A8 8 0 0 0 8 0Z" />
+    </svg>
+  </a>
+  <a href="https://scholar.google.com/citations?user=UjNL76YAAAAJ&amp;hl=zh-CN" aria-label="Google Scholar" title="Google Scholar">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M0 10 12 0l12 10-4.6 3.8a7.7 7.7 0 0 0-14.8 0Z" />
+      <circle cx="12" cy="16.5" r="6.75" />
+    </svg>
+  </a>
+  <a href="https://x.com/tylilacKaruha" aria-label="X" title="X · @tylilacKaruha">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill-rule="evenodd" d="M1 1h6.75l5.7 8.3L20.6 1H23l-8.5 9.8L23 23h-6.75l-6.14-8.93L2.4 23H0l9.07-10.45Zm3.25 1.7 12.9 18.6h2.6L6.85 2.7Z" />
+    </svg>
+  </a>
+  <a href="https://www.xiaohongshu.com/user/profile/67e949bc000000000e0101ba" lang="zh-CN" aria-label="小红书" title="小红书">
+    <Xiaohongshu width="1.3rem" height="1.3rem" aria-hidden="true" />
+  </a>
+</nav>
+
+<style>
+  nav { display: flex; align-items: center; gap: .55rem; }
+  a {
+    display: grid;
+    place-items: center;
+    min-width: 1.65rem;
+    min-height: 2rem;
+    color: #484a46;
+  }
+  svg { width: 1.18rem; height: 1.18rem; fill: currentColor; }
+  a:is(:hover, :focus-visible) { color: var(--blue); text-decoration: none; }
+</style>

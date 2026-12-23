@@ -43,31 +43,28 @@ import { internships, publications } from '../data/research';
 </Layout>
 
 <style>
-  .bio > a { font-size: 1.04rem; }
-  .bio p { max-width: 76ch; margin: 1.8rem 0 0; }
+  .bio > a { font: 500 .95rem var(--sans); }
+  .bio p { margin: .75rem 0 0; }
   ul { padding: 0; list-style: none; margin: 0; }
-  li { padding-block: 1.2rem; display: grid; align-items: baseline; gap: .25rem 1.5rem; }
+  li { padding-block: .75rem; display: grid; align-items: baseline; gap: .15rem 1rem; }
   li + li { border-top: 1px solid var(--rule); }
   li:last-child { padding-bottom: 0; }
-  .papers li { grid-template-columns: 9rem 1fr; }
-  .venue { color: var(--blue); font-weight: 650; font-size: 1.04rem; }
-  h3 { margin: 0; font: 550 1.17rem/1.48 var(--sans); color: var(--ink); }
-  .details, .dates { color: var(--muted); font-size: 1rem; }
-  .papers .details { margin-top: .36rem; }
-  .papers a { margin-left: 1.2rem; }
+  .papers li { grid-template-columns: 6.5rem 1fr; }
+  .venue { color: var(--blue); font: 650 .9rem/1.45 var(--sans); }
+  h3 { margin: 0; font-size: 1.05em; font-weight: 600; line-height: 1.4; }
+  .details, .dates { color: var(--muted); font: 400 .91rem/1.55 var(--sans); }
+  .papers .details { margin-top: .2rem; }
+  .papers a { margin-left: .85rem; }
   .internships li { grid-template-columns: 1fr auto; }
   .lab, .details span { display: inline-block; }
-  .lab::before { content: '|'; margin-inline: .64em; color: #90a6b1; font-weight: 400; }
+  .lab::before { content: '|'; margin-inline: .5em; color: #94958d; font-weight: 400; }
   .internships .details { grid-column: 1 / -1; }
   .details span::before { content: '·'; margin-inline: .25em .45em; }
   @media (max-width: 46rem) {
-    li { padding-block: 1.4rem; }
     .papers li, .internships li { grid-template-columns: 1fr; }
-    .dates { grid-row: 1; font-size: .92rem; }
-    .lab { white-space: nowrap; font-size: 1rem; }
+    .dates { grid-row: 1; }
     .internships h3 { display: flex; flex-wrap: wrap; align-items: baseline; }
     .details span { display: block; }
     .details span::before { content: none; }
-    h3 { font-size: 1.1rem; }
   }
 </style>

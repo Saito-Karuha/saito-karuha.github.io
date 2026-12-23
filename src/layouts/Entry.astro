@@ -12,9 +12,11 @@ const { title, date, lang } = Astro.props.frontmatter;
   </article>
 </Layout>
 <style>
-  article { max-width: 70ch; margin: 0 auto; line-height: 1.85; overflow-wrap: anywhere; }
-  time { color: var(--muted); font-size: 1rem; }
-  h1 { margin: .75rem 0 2.3rem; font-size: clamp(2rem, 4vw, 2.7rem); }
+  article { max-width: 70ch; margin: 0 auto; line-height: 1.65; overflow-wrap: anywhere; }
+  article:lang(zh) { line-height: 1.8; }
+  time { color: var(--muted); font: 400 .91rem var(--sans); }
+  h1 { margin: .35rem 0 1.2rem; font-size: clamp(1.7rem, 4vw, 2.15rem); }
+  article :global(h2) { margin-top: 1.5rem; }
   article :global(img) { max-width: 100%; height: auto; margin-inline: auto; }
   article :global(pre) { overflow-x: auto; padding: 1rem; font-size: .9em; }
 </style>

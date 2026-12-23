@@ -47,7 +47,9 @@ git remote -v
 
 ### 个人介绍
 
-- [首页](../src/pages/index.astro)：改 `.about` 的两段英文和 `.interests` 的单行兴趣。学籍或实习变化时顺手更新顶部 `description`，保持 `karuha` 与 `Tingyu Li` 都可见。
+- [首页](../src/pages/index.astro)：改 `.about` 的两段英文和 `.interests` 的单行兴趣。学籍或实习变化时同步更新 `description`。首页只用 `karuha`，包括描述和页脚；学术署名 `Tingyu Li` 放在 Research。简介使用纯文字，不给学校、方向等词加链接。动态里的作品名称可以链接到对应文章。
+- [个人账号](../src/components/ProfileLinks.astro)：入口放在昵称旁，窄屏排在昵称下方。更新地址时检查目标账号，给纯图标保留 `aria-label` 和 `title`。小红书的白色字标取自 [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/xiaohongshu.svg)，配本地绘制的圆角底。
+- **What’s New**：在首页的 `.news` 列表最前面加一条 `<li>`，日期同时更新 `<time datetime="YYYY-MM-DD">` 和可见的英文日期。这里只记已发生的事；不代替文章发布，下方 Latest posts 仍由 Blog 自动生成。
 - [Research](../src/pages/research.astro)：改 `.bio` 中的研究问题、现在与过去的方向，学校变化时也检查学校链接。首页写简短背景，Research 写具体研究内容；缩写首次出现解释即可。
 - [公共布局](../src/layouts/Layout.astro)：站名、导航、页脚和标题规则。年份构建时生成，跨年后一次构建即可更新。不要为改一段简介而复制整个页面。
 
@@ -132,15 +134,21 @@ lang: zh-CN
 - `src/pages/` 里的 Markdown 会成为公开页面。**未来日期不是定时发布，`draft: true` 也不会隐藏文章。** 草稿留在仓库之外。仓库公开时，没合并的分支也不能当私密笔记本。
 - 默认是 Astro Markdown，不假设已经配置公式、评论、全文搜索或 MDX。文章布局见 [Entry.astro](../src/layouts/Entry.astro)，列表样式见 [Entries.astro](../src/components/Entries.astro)。
 
-<a id="design"></a>
-## 4. 最初的设计意图
+### 独立 HTML 研究博文
 
-第一眼是晴空和留白，第二眼才是银杏与秋色。首页是个人空间，学术访客可以直达 `/research/`。把松弛感交给站台、明信片和手绘细节，英文介绍保持克制、准确，不写情绪化自白。没有全站中英文开关，文章按作者习惯选语言。
+[RecurSearch](../public/blog/recursearch/index.html) 自带双语切换和交互图表，直接由 `public/blog/recursearch/index.html` 发布到 `/blog/recursearch/`，不套用 Markdown 布局。更新这篇文章时替换该公开文件，并核对 [writing.ts](../src/data/writing.ts) 里的 `recurSearch` 标题和日期，以及首页 `.news` 的可见日期与文案。原稿的 `noindex, nofollow` 仅请求搜索引擎不收录，不会阻止公开访问。不要在相同路径再创建 Markdown 文章。
+
+同类独立文章需明确登记在 `writing.ts` 的 `posts` 第二个参数中，才能与 Markdown 文章一起按日期排序、进入 Blog 和首页最近三篇。普通 `.md` 文章依旧自动收录，不用登记。发布前检查 HTML 内嵌内容、资源和脚本都可公开，实际测试语言切换、图表和锚点。
+
+<a id="design"></a>
+## 4. 设计意图
+
+首页是可以坐下来读的个人主页。保留晴朗的秋日站台、银杏、明信片和手绘细节，但不让大图、大字和大段留白把正文挤出首屏。宽屏下希望简介、兴趣和近况都能直接读到。学术访客通过导航访问 `/research/`。英文介绍保持克制、准确，不写情绪化自白。没有全站中英文开关，文章按作者习惯选语言。
 
 | 位置 | 保留什么 | 修改入口 |
 | --- | --- | --- |
-| 整体 | 纸白 `#fffefa`、墨蓝 `#233e53`、链接蓝 `#256697`，黄叶只作点缀；主体最大宽度 `60rem` | [site.css](../src/styles/site.css) |
-| 排版 | 标题 Iowan Old Style / Source Serif 4，正文 Avenir Next / Nunito Sans，缺字用系统字体 | [布局及字体导入](../src/layouts/Layout.astro) |
+| 整体 | 纸白 `#fffefa`、墨黑 `#161614`、链接蓝 `#245b78`，黄叶只作点缀；主体最大宽度 `56rem` | [site.css](../src/styles/site.css) |
+| 排版 | 正文和标题优先本地 Source Serif 4，宽屏正文 17px；导航、日期等辅助信息用系统无衬线字体，文章保留更宽松的行距 | [布局及字体导入](../src/layouts/Layout.astro) |
 | 首页 | 站台横幅、向正文倾斜的灯塔明信片与邮戳；手绘银杏只在进入时飘过一次 | [首页的局部样式](../src/pages/index.astro)、[公开图片](../public/art/) |
 | Garden | Notes、Bookshelf、Gallery 三个图标只保留英文名称 | [GardenNav](../src/components/GardenNav.astro)、[Garden](../src/pages/garden/index.astro) |
 | Research | 无大横幅；强调会议、标题、研究组和导师；窄屏日期独占一行 | [Research](../src/pages/research.astro) |

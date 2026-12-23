@@ -1,6 +1,6 @@
 ---
 import '@fontsource-variable/nunito-sans/wght.css';
-import '@fontsource-variable/source-serif-4/wght.css';
+import '@fontsource-variable/source-serif-4/standard.css';
 import '../styles/site.css';
 
 interface Props {
@@ -32,7 +32,7 @@ const path = Astro.url.pathname;
     </header>
     <main><slot /></main>
     <footer>
-      <span>© {new Date().getFullYear()} Tingyu Li</span>
+      <span>© {new Date().getFullYear()} {path === '/' ? 'karuha' : 'Tingyu Li'}</span>
       <button aria-label="Reverse the syllables of karuha" aria-pressed="false" type="button">
         <span>ka</span> · <span>ru</span> · <span>ha</span>
       </button>
@@ -47,23 +47,23 @@ const path = Astro.url.pathname;
 </html>
 
 <style>
-  .masthead, footer { display: flex; justify-content: space-between; align-items: center; }
-  .masthead { padding-block: 1.5rem 1.25rem; margin-inline: -.7rem; gap: .5rem; }
-  .inner { border-bottom: 1px solid var(--rule); margin-bottom: clamp(2.25rem, 6vw, 4rem); }
+  .masthead, footer { display: flex; justify-content: space-between; align-items: center; font-family: var(--sans); }
+  .masthead { padding-block: .55rem; gap: .75rem; flex-wrap: wrap; }
+  .inner { border-bottom: 1px solid var(--rule); margin-bottom: clamp(1.25rem, 3.5vw, 1.85rem); }
   .masthead a { color: var(--ink); }
   .masthead a:hover { color: var(--blue); text-decoration: none; }
-  .brand { display: inline-flex; align-items: center; gap: .24rem; font: 600 1.76rem/1.25 'Songti SC', 'Yu Mincho', 'Noto Serif CJK JP', serif; white-space: nowrap; }
-  .brand img { width: 1.75em; height: auto; }
-  nav { display: flex; gap: clamp(1rem, 4vw, 2.55rem); font-size: 1.06rem; }
+  .brand { display: inline-flex; align-items: center; gap: .2rem; font: 600 1.35rem/1.25 'Songti SC', 'Yu Mincho', 'Noto Serif CJK JP', serif; white-space: nowrap; }
+  .brand img { width: 1.5em; height: auto; }
+  nav { display: flex; gap: clamp(.8rem, 3vw, 1.5rem); font-size: .95rem; font-weight: 500; }
   nav a { position: relative; padding: .4rem 0; }
-  nav a[aria-current] { font-weight: 550; }
+  nav a[aria-current] { font-weight: 700; }
   nav a[aria-current]::after {
     content: ''; position: absolute; inset: auto -2% .13rem; height: 5px;
     background: #ffd27b;
     clip-path: polygon(0 45%, 40% 5%, 85% 17%, 100% 24%, 98% 65%, 78% 54%, 14% 100%, 1% 86%);
   }
-  footer { margin-block: 4rem 1.2rem; border-top: 1px solid var(--rule); padding-top: 1.15rem; color: var(--muted); font-size: .88rem; }
-  button { padding: .65rem 0; background: none; color: inherit; border: 0; cursor: pointer; font: italic 1.05rem var(--serif); display: flex; align-items: center; justify-content: space-between; width: 6.3em; }
+  footer { margin-block: 2.3rem .8rem; border-top: 1px solid var(--rule); padding-top: .5rem; color: var(--muted); font-size: .85rem; }
+  button { padding: .65rem 0; background: none; color: inherit; border: 0; cursor: pointer; font: italic 1rem var(--serif); display: flex; align-items: center; justify-content: space-between; width: 6.3em; }
   button span { width: 1.35em; }
   button[aria-pressed=true] span:first-child { transform: translateX(4.95em); }
   button[aria-pressed=true] span:last-child { transform: translateX(-4.95em); }
@@ -72,10 +72,14 @@ const path = Astro.url.pathname;
     .brand img { transition: transform .4s ease; }
     .brand:hover img { transform: rotate(-18deg); }
   }
-  @media (max-width: 36rem) {
-    .masthead { flex-direction: column; gap: .45rem; margin-inline: 0; padding: 1rem 0 .8rem; }
-    .brand { font-size: 1.5rem; }
-    nav { width: 100%; font-size: .98rem; justify-content: space-between; gap: .5rem; }
-    footer { margin-top: 2.8rem; }
+  @media (max-width: 30rem) {
+    .masthead { gap: 0 .6rem; padding-block: .4rem; }
+    .brand { font-size: 1.1rem; }
+    nav { font-size: .875rem; }
+    footer { margin-top: 1.6rem; }
+  }
+  @media (max-width: 22rem) {
+    .masthead { justify-content: center; }
+    nav { width: 100%; justify-content: space-between; }
   }
 </style>

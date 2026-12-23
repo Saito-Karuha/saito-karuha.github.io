@@ -4,22 +4,22 @@ import { sections } from '../data/writing';
 <nav aria-label="Garden sections">
   {sections.map(name => (
     <a href={`/garden/#${name.toLowerCase()}`}>
-      <img src={`/art/${name.toLowerCase()}.png`} width="72" height="68" alt="" />
+      <img src={`/art/${name.toLowerCase()}.png`} width="48" height="45" alt="" />
       {name}
     </a>
   ))}
 </nav>
 <style>
-  nav { display: flex; justify-content: space-between; margin-right: 8%; gap: 1rem; }
-  a { display: flex; align-items: center; gap: .65rem; color: var(--ink); font: 400 1.4rem/1.4 var(--serif); }
+  nav { display: flex; gap: clamp(1rem, 7vw, 4rem); margin-top: .75rem; }
+  a { display: flex; align-items: center; gap: .45rem; color: var(--ink); font-size: 1.1rem; font-weight: 500; }
   a:hover { color: var(--blue); text-decoration: none; }
   @media (prefers-reduced-motion: no-preference) {
     img { transition: transform .25s ease; }
     a:is(:hover, :focus-visible) img { transform: translateY(-4px) rotate(-5deg); }
   }
-  @media (max-width: 46rem) {
-    nav { margin-right: 0; gap: .5rem; }
-    a { flex-direction: column; gap: .35rem; font-size: clamp(1rem, 3.5vw, 1.25rem); }
-    img { width: clamp(3rem, 14vw, 4rem); height: auto; }
+  @media (max-width: 34rem) {
+    nav { justify-content: space-around; gap: .5rem; }
+    a { flex-direction: column; gap: .2rem; font-size: 1rem; }
+    img { width: 2.6rem; height: auto; }
   }
 </style>
